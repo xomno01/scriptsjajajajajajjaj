@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RETRO ARCADE — Chơi Game Cổ Điển</title>
+<meta name="description" content="Website chơi game retro: Snake, Tetris, Breakout, Pong — hiệu ứng neon, CRT, âm thanh 8-bit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👾</text></svg>">
+</head>
+<body>
+
+<!-- Nền sao + lưới synthwave -->
+<canvas id="starfield"></canvas>
+<div class="grid-floor" aria-hidden="true"></div>
+<div class="sun" aria-hidden="true"></div>
+
+<!-- Lớp phủ CRT -->
+<div class="crt-overlay" id="crtOverlay" aria-hidden="true">
+  <div class="scanlines"></div>
+  <div class="crt-flicker"></div>
+  <div class="vignette"></div>
+</div>
+
+<!-- ============ MÀN HÌNH CHÍNH ============ -->
+<main id="lobby" class="screen active">
+  <header class="hero">
+    <p class="insert-coin blink">● INSERT COIN ●</p>
+    <h1 class="neon-title glitch" data-text="RETRO ARCADE">RETRO<span class="accent"> ARCADE</span></h1>
+    <p class="tagline typewriter">&gt; Chọn game để bắt đầu_</p>
+  </header>
+
+  <section class="cabinet-row" aria-label="Danh sách game">
+    <button class="cabinet" data-game="snake">
+      <div class="cabinet-screen"><span class="cab-icon">🐍</span></div>
+      <h2>SNAKE</h2>
+      <p>Rắn săn mồi huyền thoại</p>
+      <span class="hiscore" data-hs="snake">HI-SCORE 0</span>
+      <span class="press-play">▶ PLAY</span>
+    </button>
+
+    <button class="cabinet" data-game="tetris">
+      <div class="cabinet-screen"><span class="cab-icon">🧱</span></div>
+      <h2>TETRIS</h2>
+      <p>Xếp gạch kinh điển</p>
+      <span class="hiscore" data-hs="tetris">HI-SCORE 0</span>
+      <span class="press-play">▶ PLAY</span>
+    </button>
+
+    <button class="cabinet" data-game="breakout">
+      <div class="cabinet-screen"><span class="cab-icon">🏓</span></div>
+      <h2>BREAKOUT</h2>
+      <p>Phá gạch tung tóe</p>
+      <span class="hiscore" data-hs="breakout">HI-SCORE 0</span>
+      <span class="press-play">▶ PLAY</span>
+    </button>
+
+    <button class="cabinet" data-game="pong">
+      <div class="cabinet-screen"><span class="cab-icon">🎾</span></div>
+      <h2>PONG</h2>
+      <p>Đấu với máy — ai tới 7 thắng</p>
+      <span class="hiscore" data-hs="pong">HI-SCORE 0</span>
+      <span class="press-play">▶ PLAY</span>
+    </button>
+  </section>
+
+  <footer class="lobby-footer">
+    <button id="toggleCrt" class="pixel-btn small" title="Bật/tắt hiệu ứng CRT">CRT: ON</button>
+    <button id="toggleSound" class="pixel-btn small" title="Bật/tắt âm thanh">♪ SOUND: ON</button>
+    <p class="credit">© 2026 RETRO ARCADE — MADE WITH ❤ &amp; PIXEL</p>
+  </footer>
+</main>
+
+<!-- ============ MÀN HÌNH GAME ============ -->
+<section id="gameScreen" class="screen" aria-label="Khu vực chơi game">
+  <div class="game-frame">
+    <div class="game-topbar">
+      <button id="btnBack" class="pixel-btn small">◀ THOÁT</button>
+      <h2 id="gameTitle" class="neon-sub">SNAKE</h2>
+      <div class="score-box">
+        <span>SCORE <b id="scoreVal">0</b></span>
+        <span>BEST <b id="bestVal">0</b></span>
+      </div>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="gameCanvas" width="640" height="480"></canvas>
+
+      <div id="overlayMsg" class="overlay-msg">
+        <h3 id="msgTitle">READY?</h3>
+        <p id="msgSub">Nhấn SPACE hoặc chạm để bắt đầu</p>
+      </div>
+    </div>
+
+    <p id="controlsHint" class="controls-hint">← ↑ ↓ → di chuyển · SPACE tạm dừng</p>
+
+    <!-- Nút cảm ứng cho mobile -->
+    <div class="touch-pad" id="touchPad">
+      <button data-dir="left">◀</button>
+      <div class="tp-mid">
+        <button data-dir="up">▲</button>
+        <button data-dir="action">●</button>
+        <button data-dir="down">▼</button>
+      </div>
+      <button data-dir="right">▶</button>
+    </div>
+  </div>
+</section>
+
+<script src="js/fx.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/games.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

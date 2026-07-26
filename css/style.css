@@ -1,0 +1,487 @@
+/* ============================================================
+   RETRO ARCADE — style.css
+   Neon / synthwave / CRT aesthetic
+   ============================================================ */
+
+:root {
+  --bg: #0a0118;
+  --bg2: #14032b;
+  --neon-pink: #ff2bd6;
+  --neon-cyan: #00f0ff;
+  --neon-yellow: #ffe600;
+  --neon-green: #39ff14;
+  --neon-purple: #9d4edd;
+  --text: #e8e6ff;
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-term: 'VT323', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-term);
+  overflow-x: hidden;
+}
+
+/* ---------- Nền: sao + lưới + mặt trời ---------- */
+
+#starfield {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.grid-floor {
+  position: fixed;
+  left: 50%;
+  bottom: -12vh;
+  width: 240vw;
+  height: 46vh;
+  transform: translateX(-50%) perspective(340px) rotateX(62deg);
+  transform-origin: center top;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,43,214,.35) 0 2px, transparent 2px 72px),
+    repeating-linear-gradient(0deg,  rgba(0,240,255,.30) 0 2px, transparent 2px 56px);
+  animation: gridScroll 2.4s linear infinite;
+  mask-image: linear-gradient(to top, #000 55%, transparent);
+  -webkit-mask-image: linear-gradient(to top, #000 55%, transparent);
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes gridScroll {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 0 0, 0 56px; }
+}
+
+.sun {
+  position: fixed;
+  left: 50%;
+  bottom: 20vh;
+  width: 26vmin;
+  height: 26vmin;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: linear-gradient(to top, var(--neon-pink), var(--neon-yellow));
+  filter: blur(2px) drop-shadow(0 0 60px rgba(255,43,214,.55));
+  mask-image: repeating-linear-gradient(to bottom, #000 0 14px, transparent 14px 20px);
+  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 14px, transparent 14px 20px);
+  opacity: .65;
+  z-index: 0;
+  pointer-events: none;
+  animation: sunPulse 5s ease-in-out infinite;
+}
+
+@keyframes sunPulse {
+  0%, 100% { filter: blur(2px) drop-shadow(0 0 50px rgba(255,43,214,.45)); }
+  50%      { filter: blur(2px) drop-shadow(0 0 90px rgba(255,43,214,.75)); }
+}
+
+/* ---------- Lớp phủ CRT ---------- */
+
+.crt-overlay { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
+.crt-overlay.off { display: none; }
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,.22) 0 1px, transparent 1px 3px);
+}
+
+.crt-flicker {
+  position: absolute;
+  inset: 0;
+  background: rgba(120,180,255,.03);
+  animation: flicker .12s steps(2) infinite;
+}
+
+@keyframes flicker {
+  0%   { opacity: .55; }
+  50%  { opacity: .9; }
+  100% { opacity: .55; }
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,.55) 100%);
+}
+
+/* ---------- Màn hình / chuyển cảnh ---------- */
+
+.screen {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  padding: 4vh 4vw;
+}
+
+.screen.active { display: flex; animation: screenIn .45s ease both; }
+
+@keyframes screenIn {
+  from { opacity: 0; transform: scale(.97) translateY(14px); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+
+/* ---------- Hero ---------- */
+
+.hero { text-align: center; margin-bottom: 5vh; }
+
+.insert-coin {
+  font-family: var(--font-pixel);
+  font-size: clamp(.55rem, 1.6vw, .8rem);
+  color: var(--neon-yellow);
+  letter-spacing: .35em;
+  margin-bottom: 2.2rem;
+}
+
+.blink { animation: blink 1.1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.neon-title {
+  font-family: var(--font-pixel);
+  font-size: clamp(1.6rem, 6vw, 4rem);
+  line-height: 1.25;
+  color: #fff;
+  text-shadow:
+    0 0 6px  var(--neon-cyan),
+    0 0 18px var(--neon-cyan),
+    0 0 42px var(--neon-cyan),
+    0 0 80px var(--neon-purple);
+  animation: neonBreath 2.6s ease-in-out infinite;
+}
+
+.neon-title .accent {
+  color: var(--neon-pink);
+  text-shadow:
+    0 0 6px  var(--neon-pink),
+    0 0 18px var(--neon-pink),
+    0 0 42px var(--neon-pink),
+    0 0 80px var(--neon-pink);
+}
+
+@keyframes neonBreath {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.25); }
+}
+
+/* Glitch thỉnh thoảng nháy */
+.glitch { position: relative; }
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.glitch::before { color: var(--neon-cyan); animation: glitchA 4s infinite; }
+.glitch::after  { color: var(--neon-pink); animation: glitchB 4s infinite; }
+
+@keyframes glitchA {
+  0%, 93%, 100% { opacity: 0; transform: none; }
+  94% { opacity: .8; transform: translate(-4px, 2px); clip-path: inset(10% 0 55% 0); }
+  96% { opacity: .8; transform: translate(3px, -2px); clip-path: inset(60% 0 5% 0); }
+}
+@keyframes glitchB {
+  0%, 93%, 100% { opacity: 0; transform: none; }
+  95% { opacity: .8; transform: translate(4px, 1px); clip-path: inset(35% 0 30% 0); }
+  97% { opacity: .8; transform: translate(-3px, -1px); clip-path: inset(75% 0 2% 0); }
+}
+
+.tagline {
+  margin-top: 1.6rem;
+  font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+  color: var(--neon-green);
+  text-shadow: 0 0 8px rgba(57,255,20,.7);
+}
+
+.typewriter {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: .6ch solid var(--neon-green);
+  animation: typing 2.2s steps(24) .4s both, caret .8s steps(2) infinite;
+}
+@keyframes typing { from { width: 0; } to { width: 100%; } }
+@keyframes caret  { 50% { border-color: transparent; } }
+
+/* ---------- Máy game (cabinet) ---------- */
+
+.cabinet-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 2rem;
+  width: min(1100px, 100%);
+}
+
+.cabinet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .55rem;
+  padding: 1.4rem 1rem 1.2rem;
+  background: linear-gradient(160deg, rgba(20,3,43,.92), rgba(10,1,24,.92));
+  border: 2px solid rgba(157,78,221,.5);
+  border-radius: 14px;
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+
+.cabinet:hover, .cabinet:focus-visible {
+  transform: translateY(-8px) scale(1.03);
+  border-color: var(--neon-cyan);
+  box-shadow:
+    0 0 18px rgba(0,240,255,.45),
+    0 0 60px rgba(0,240,255,.18),
+    inset 0 0 24px rgba(0,240,255,.08);
+  outline: none;
+}
+
+.cabinet:active { transform: translateY(-3px) scale(.99); }
+
+.cabinet-screen {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255,255,255,.08), transparent 45%),
+    #05010f;
+  border: 2px solid rgba(0,240,255,.35);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cab-icon {
+  font-size: 3rem;
+  filter: drop-shadow(0 0 12px rgba(0,240,255,.8));
+  animation: float 2.8s ease-in-out infinite;
+}
+
+.cabinet:nth-child(2) .cab-icon { animation-delay: .4s; }
+.cabinet:nth-child(3) .cab-icon { animation-delay: .8s; }
+.cabinet:nth-child(4) .cab-icon { animation-delay: 1.2s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-9px); }
+}
+
+.cabinet h2 {
+  font-family: var(--font-pixel);
+  font-size: .85rem;
+  letter-spacing: .12em;
+  color: var(--neon-yellow);
+  text-shadow: 0 0 10px rgba(255,230,0,.6);
+}
+
+.cabinet p { font-size: 1.05rem; opacity: .8; }
+
+.hiscore {
+  font-family: var(--font-pixel);
+  font-size: .5rem;
+  color: var(--neon-green);
+  letter-spacing: .1em;
+}
+
+.press-play {
+  font-family: var(--font-pixel);
+  font-size: .6rem;
+  color: var(--neon-pink);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.cabinet:hover .press-play, .cabinet:focus-visible .press-play {
+  opacity: 1;
+  transform: none;
+  animation: blink 1s steps(2) infinite;
+}
+
+/* ---------- Footer ---------- */
+
+.lobby-footer {
+  margin-top: auto;
+  padding-top: 5vh;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.credit {
+  width: 100%;
+  text-align: center;
+  font-size: 1rem;
+  opacity: .5;
+  letter-spacing: .15em;
+}
+
+/* ---------- Nút pixel ---------- */
+
+.pixel-btn {
+  font-family: var(--font-pixel);
+  font-size: .65rem;
+  padding: .7em 1.2em;
+  color: var(--neon-cyan);
+  background: transparent;
+  border: 2px solid var(--neon-cyan);
+  border-radius: 4px;
+  cursor: pointer;
+  letter-spacing: .1em;
+  text-shadow: 0 0 8px rgba(0,240,255,.7);
+  box-shadow: inset 0 0 0 rgba(0,240,255,0), 0 0 10px rgba(0,240,255,.25);
+  transition: all .18s ease;
+}
+
+.pixel-btn:hover, .pixel-btn:focus-visible {
+  background: rgba(0,240,255,.12);
+  box-shadow: inset 0 0 14px rgba(0,240,255,.25), 0 0 22px rgba(0,240,255,.5);
+  outline: none;
+}
+
+.pixel-btn.small { font-size: .55rem; }
+
+/* ---------- Màn hình game ---------- */
+
+.game-frame {
+  width: min(760px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: .9rem;
+}
+
+.game-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.neon-sub {
+  font-family: var(--font-pixel);
+  font-size: clamp(.8rem, 2.4vw, 1.15rem);
+  color: var(--neon-pink);
+  text-shadow: 0 0 8px var(--neon-pink), 0 0 26px var(--neon-pink);
+}
+
+.score-box {
+  display: flex;
+  gap: 1.2rem;
+  font-family: var(--font-pixel);
+  font-size: .55rem;
+  color: var(--neon-green);
+}
+
+.score-box b { color: #fff; text-shadow: 0 0 8px var(--neon-green); }
+
+.canvas-wrap {
+  position: relative;
+  border: 3px solid var(--neon-purple);
+  border-radius: 10px;
+  box-shadow:
+    0 0 22px rgba(157,78,221,.5),
+    inset 0 0 40px rgba(0,0,0,.6);
+  background: #05010f;
+  overflow: hidden;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.overlay-msg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  text-align: center;
+  background: rgba(5,1,15,.72);
+  backdrop-filter: blur(3px);
+  transition: opacity .25s ease;
+}
+
+.overlay-msg.hidden { opacity: 0; pointer-events: none; }
+
+.overlay-msg h3 {
+  font-family: var(--font-pixel);
+  font-size: clamp(1rem, 4vw, 1.8rem);
+  color: var(--neon-yellow);
+  text-shadow: 0 0 12px rgba(255,230,0,.8);
+  animation: blink 1.2s steps(2) infinite;
+}
+
+.overlay-msg p { font-size: 1.25rem; opacity: .85; }
+
+.controls-hint {
+  text-align: center;
+  font-size: 1.1rem;
+  opacity: .6;
+  letter-spacing: .06em;
+}
+
+/* ---------- Touch pad (mobile) ---------- */
+
+.touch-pad {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  padding-bottom: 2vh;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tp-mid { display: flex; flex-direction: column; gap: .7rem; align-items: center; }
+
+.touch-pad button {
+  width: 58px;
+  height: 58px;
+  font-size: 1.3rem;
+  color: var(--neon-cyan);
+  background: rgba(0,240,255,.08);
+  border: 2px solid rgba(0,240,255,.5);
+  border-radius: 50%;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.touch-pad button:active {
+  background: rgba(0,240,255,.28);
+  box-shadow: 0 0 18px rgba(0,240,255,.6);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .touch-pad { display: flex; }
+  .controls-hint { display: none; }
+}
+
+@media (max-width: 560px) {
+  .screen { padding: 3vh 4vw; }
+  .cabinet-row { gap: 1.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid-floor, .sun, .cab-icon, .neon-title,
+  .glitch::before, .glitch::after, .crt-flicker { animation: none !important; }
+}
