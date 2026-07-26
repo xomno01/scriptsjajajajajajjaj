@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Tu Tiên Ký — Mộng Về Tiên Giới</title>
+<meta name="description" content="Game tu tiên idle: tu luyện, đột phá cảnh giới, pháp bảo, bí cảnh, luân hồi chuyển sinh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☯</text></svg>">
+</head>
+<body>
+
+<div class="sky" aria-hidden="true">
+  <canvas id="skyCanvas"></canvas>
+  <div class="mountain m1"></div>
+  <div class="mountain m2"></div>
+</div>
+
+<div class="app">
+
+  <!-- Thanh tài nguyên -->
+  <header class="topbar">
+    <div class="res res-jade" title="Linh thạch">
+      <span class="res-icon">◆</span><b id="resLinhThach">0</b>
+    </div>
+    <h1 class="logo">Tu Tiên Ký</h1>
+    <div class="res res-gold" title="Đạo vận">
+      <span class="res-icon">☯</span><b id="resDaoVan">0</b>
+    </div>
+  </header>
+
+  <!-- ============ TAB TU LUYỆN ============ -->
+  <section id="tab-tu" class="tab active">
+    <div class="realm-card">
+      <p class="realm-label">Cảnh giới hiện tại</p>
+      <h2 id="realmName" class="realm-name">Phàm Nhân</h2>
+      <p id="linhCanName" class="linhcan">Ngũ Hành Tạp Linh Căn</p>
+    </div>
+
+    <div class="orb-wrap">
+      <canvas id="orbCanvas" width="300" height="300"></canvas>
+      <button id="orbBtn" class="orb-btn" aria-label="Đả tọa hấp thu linh khí">
+        <span class="orb-glyph">氣</span>
+      </button>
+      <div id="floaters" class="floaters" aria-hidden="true"></div>
+    </div>
+
+    <p class="rate-line">Linh khí: <b id="qiRate">1</b>/giây <span id="buffBadges"></span></p>
+
+    <div class="progress-block">
+      <div class="progress-top">
+        <span>Tu vi</span>
+        <span><b id="qiNow">0</b> / <b id="qiReq">30</b></span>
+      </div>
+      <div class="bar"><div id="qiBar" class="bar-fill"></div></div>
+    </div>
+
+    <button id="btnBreak" class="btn-break" disabled>
+      <span id="btnBreakText">Đột phá</span>
+      <small id="btnBreakSub"></small>
+    </button>
+
+    <div class="stat-row">
+      <div class="stat"><span>Chiến lực</span><b id="statPow">5</b></div>
+      <div class="stat"><span>Đã luân hồi</span><b id="statLH">0</b></div>
+      <div class="stat"><span>Tông môn</span><b>Tán tu</b></div>
+    </div>
+
+    <button id="btnLuanHoi" class="btn-luanhoi hidden">
+      ☸ Luân hồi chuyển sinh <small id="lhPreview"></small>
+    </button>
+
+    <button id="btnSettings" class="btn-ghost">⚙ Cài đặt / Lưu game</button>
+  </section>
+
+  <!-- ============ TAB CỬA HÀNG ============ -->
+  <section id="tab-shop" class="tab">
+    <h2 class="tab-title">Tàng Bảo Các</h2>
+    <h3 class="shop-head">📜 Công pháp <small>— nhân vĩnh viễn tốc độ tu luyện</small></h3>
+    <div id="listCongPhap" class="shop-list"></div>
+    <h3 class="shop-head">🏺 Pháp bảo <small>— nâng cấp nhiều lần</small></h3>
+    <div id="listPhapBao" class="shop-list"></div>
+    <h3 class="shop-head">💊 Đan dược <small>— hiệu quả tức thời</small></h3>
+    <div id="listDanDuoc" class="shop-list"></div>
+  </section>
+
+  <!-- ============ TAB BÍ CẢNH ============ -->
+  <section id="tab-bicanh" class="tab">
+    <h2 class="tab-title">Bí Cảnh Thí Luyện</h2>
+    <p class="tab-desc">Chiến thắng yêu thú để đoạt linh thạch. Chiến lực càng cao, cơ hội thắng càng lớn.</p>
+    <div id="listBiCanh" class="dungeon-list"></div>
+  </section>
+
+  <!-- ============ TAB XẾP HẠNG ============ -->
+  <section id="tab-rank" class="tab">
+    <h2 class="tab-title">Phong Vân Bảng</h2>
+    <p class="tab-desc">Bảng xếp hạng chiến lực chúng tu sĩ trong thiên hạ.</p>
+    <div id="rankList" class="rank-list"></div>
+  </section>
+
+  <!-- Điều hướng dưới -->
+  <nav class="bottomnav">
+    <button class="nav-btn active" data-tab="tab-tu"><span>☯</span>Tu Luyện</button>
+    <button class="nav-btn" data-tab="tab-shop"><span>🏺</span>Bảo Các</button>
+    <button class="nav-btn" data-tab="tab-bicanh"><span>⚔</span>Bí Cảnh</button>
+    <button class="nav-btn" data-tab="tab-rank"><span>🏆</span>Xếp Hạng</button>
+  </nav>
+</div>
+
+<!-- Modal chung -->
+<div id="modal" class="modal hidden">
+  <div class="modal-box">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody" class="modal-body"></div>
+    <div id="modalActions" class="modal-actions"></div>
+  </div>
+</div>
+
+<!-- Hiệu ứng toàn màn -->
+<div id="flash" class="flash" aria-hidden="true"></div>
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
